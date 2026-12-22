@@ -1,0 +1,52 @@
+[project]
+name = "causal-inference-uplift"
+version = "0.1.0"
+description = "Did the email campaign work, and who should get the next one? A/B analysis, uplift targeting and observational estimates checked against a known truth."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+dependencies = [
+    "causalkit",
+    "numpy>=1.26",
+    "pandas>=2.2",
+    "pydantic>=2.9",
+    "pyyaml>=6.0",
+    "scipy>=1.11",
+    "typer>=0.15",
+]
+
+[project.optional-dependencies]
+figures = ["matplotlib>=3.9"]
+
+[project.scripts]
+promo = "promo_uplift.cli:app"
+
+[dependency-groups]
+dev = [
+    "pre-commit>=4.0",
+    "pytest>=8",
+    "ruff>=0.6",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/promo_uplift"]
+
+[tool.uv.sources]
+causalkit = { git = "ssh://git@github.com/MAJIIDMN/causalkit.git", tag = "v0.1.0" }
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+# E501: the formatter owns line length. B008: typer declares options as call defaults.
+ignore = ["E501", "B008"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
