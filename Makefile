@@ -7,7 +7,7 @@ CONFIG ?= configs/hillstrom.yaml
 SEEDS ?= 100
 SCENARIOS := $(addprefix configs/observational/,recorded.yaml linear.yaml strong.yaml hidden.yaml)
 
-.PHONY: setup hooks test lint format sample data ab uplift observational smoke clean
+.PHONY: setup hooks test lint format sample data ab uplift observational memo-numbers figures smoke clean
 
 setup:            ## core + dev tools; enough for tests
 	uv sync --frozen
@@ -35,11 +35,17 @@ data:             ## download the real experiment (4 MB), checked against its ha
 ab:               ## what each email changed; writes to reports/
 	$(RUN) promo ab -c $(CONFIG)
 
-uplift:           ## who responds, and what each targeting plan earns (2 to 4 minutes)
+uplift:           ## who responds, and what each targeting plan earns (about 2 minutes)
 	$(RUN) promo uplift -c $(CONFIG)
 
-observational:    ## estimators against a known truth, SEEDS campaigns per scenario (about 10 minutes)
+observational:    ## estimators against a known truth, SEEDS campaigns per scenario (about 9 minutes)
 	$(RUN) promo observational $(SCENARIOS) --seeds $(SEEDS)
+
+memo-numbers:     ## the numbers in docs/MEMO.md, checked against reports/
+	$(RUN) promo memo-numbers
+
+figures:          ## redraw docs/images/ (installs matplotlib)
+	uv run --frozen --extra figures promo figures
 
 smoke:            ## all three parts on the committed sample, offline; writes to runs/
 	$(RUN) promo ab -c configs/sample.yaml

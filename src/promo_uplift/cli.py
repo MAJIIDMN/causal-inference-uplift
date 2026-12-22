@@ -117,3 +117,39 @@ def observational(
     with _clean_errors():
         result = run_scenarios(configs, seeds, parse_overrides(override))
         typer.echo(write(out, "observational", result, render_observational(result)))
+
+
+ResultsOpt = Annotated[Path, typer.Option(help="Folder with the JSON of all three parts.")]
+
+
+@app.command("memo-numbers")
+def memo_numbers(
+    results: ResultsOpt = Path("reports/hillstrom"),
+    memo: Annotated[Path, typer.Option(help="Memo to check.")] = Path("docs/MEMO.md"),
+) -> None:
+    """Print the numbers the memo quotes; fails when the memo says something else."""
+    from promo_uplift.memo import memo_numbers as collect
+    from promo_uplift.memo import missing_from
+
+    with _clean_errors():
+        numbers = collect(results)
+        missing = missing_from(memo.read_text(), numbers)
+    for name, value in numbers.items():
+        typer.echo(f"{'MISSING' if name in missing else 'ok':<8} {name:<36} {value}")
+    if missing:
+        raise typer.Exit(1)
+
+
+@app.command()
+def figures(
+    results: ResultsOpt = Path("reports/hillstrom"),
+    out: Annotated[Path, typer.Option(help="Image folder.")] = Path("docs/images"),
+) -> None:
+    """Redraw the README's figures (needs the `figures` extra)."""
+    with _clean_errors():
+        try:
+            from promo_uplift.figures import draw
+        except ImportError as e:
+            raise ValueError("figures need matplotlib: uv sync --extra figures") from e
+        for path in draw(results, out):
+            typer.echo(f"wrote {path}")

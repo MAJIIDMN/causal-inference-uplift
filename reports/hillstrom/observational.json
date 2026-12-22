@@ -1,0 +1,1399 @@
+{
+  "seeds": 100,
+  "scenarios": [
+    {
+      "name": "recorded",
+      "description": "Every confounder is recorded, and the models are flexible enough to find the rule.",
+      "example": {
+        "name": "recorded",
+        "description": "Every confounder is recorded, and the models are flexible enough to find the rule.",
+        "seed": 0,
+        "data": {
+          "dataset": "campaign_log(path=data/raw/hillstrom.csv, rows=20000, selection=1.0)",
+          "rows": 20000,
+          "treated": 7893,
+          "control": 12107,
+          "outcome": "visit",
+          "outcome_type": "binary",
+          "covariates": [
+            "recency",
+            "history",
+            "mens",
+            "womens",
+            "newbie",
+            "zip_code",
+            "channel"
+          ],
+          "true_ate": 0.045,
+          "hash": "00bace4e5766"
+        },
+        "ate": [
+          {
+            "estimator": "naive",
+            "estimate": 0.09533543815585575,
+            "se": 0.0051237996459903845,
+            "ci": [
+              0.08529207090239493,
+              0.10537880540931657
+            ],
+            "control_mean": 0.09242586933179152,
+            "bias": 0.050335438155855755,
+            "covers_truth": false
+          },
+          {
+            "estimator": "regression",
+            "estimate": 0.04947338063755599,
+            "se": 0.005268254055193052,
+            "ci": [
+              0.03914779242797052,
+              0.05979896884714146
+            ],
+            "control_mean": 0.10782320892213967,
+            "bias": 0.004473380637555993,
+            "covers_truth": true
+          },
+          {
+            "estimator": "ipw",
+            "estimate": 0.044304464286515466,
+            "se": 0.005597183549089038,
+            "ci": [
+              0.033334186115440874,
+              0.05527474245759006
+            ],
+            "control_mean": 0.1117887640712317,
+            "bias": -0.0006955357134845325,
+            "covers_truth": true
+          },
+          {
+            "estimator": "aipw",
+            "estimate": 0.040484815041884344,
+            "se": 0.005452790758571946,
+            "ci": [
+              0.02979754153985049,
+              0.05117208854391819
+            ],
+            "control_mean": 0.11379578385684935,
+            "bias": -0.004515184958115655,
+            "covers_truth": true
+          }
+        ],
+        "overlap": {
+          "histogram": [
+            {
+              "from": 0.0,
+              "to": 0.1,
+              "control": 0,
+              "treated": 0
+            },
+            {
+              "from": 0.1,
+              "to": 0.2,
+              "control": 2346,
+              "treated": 573
+            },
+            {
+              "from": 0.2,
+              "to": 0.30000000000000004,
+              "control": 4527,
+              "treated": 1263
+            },
+            {
+              "from": 0.30000000000000004,
+              "to": 0.4,
+              "control": 2043,
+              "treated": 1106
+            },
+            {
+              "from": 0.4,
+              "to": 0.5,
+              "control": 2198,
+              "treated": 1551
+            },
+            {
+              "from": 0.5,
+              "to": 0.6000000000000001,
+              "control": 6,
+              "treated": 5
+            },
+            {
+              "from": 0.6000000000000001,
+              "to": 0.7000000000000001,
+              "control": 60,
+              "treated": 191
+            },
+            {
+              "from": 0.7000000000000001,
+              "to": 0.8,
+              "control": 780,
+              "treated": 2411
+            },
+            {
+              "from": 0.8,
+              "to": 0.9,
+              "control": 147,
+              "treated": 793
+            },
+            {
+              "from": 0.9,
+              "to": 1.0,
+              "control": 0,
+              "treated": 0
+            }
+          ],
+          "clip": 0.01,
+          "clipped_share": 0.0,
+          "effective_sample_size": {
+            "control": {
+              "rows": 12107,
+              "effective": 9772.866456757118
+            },
+            "treated": {
+              "rows": 7893,
+              "effective": 6121.733717901764
+            }
+          },
+          "balance": [
+            {
+              "covariate": "recency",
+              "raw": -0.6912242734162803,
+              "weighted": -0.04013077713588211
+            },
+            {
+              "covariate": "history",
+              "raw": 0.5360634944167973,
+              "weighted": 0.03690789135045611
+            },
+            {
+              "covariate": "mens",
+              "raw": 0.07687241209136973,
+              "weighted": -0.0018883749863041726
+            },
+            {
+              "covariate": "womens",
+              "raw": 0.07709150669760842,
+              "weighted": 0.014856267787031327
+            },
+            {
+              "covariate": "newbie",
+              "raw": 0.052725018178773626,
+              "weighted": -0.016400647998082718
+            },
+            {
+              "covariate": "zip_code=Rural",
+              "raw": 0.01237979518264146,
+              "weighted": 0.006324331269451116
+            },
+            {
+              "covariate": "zip_code=Surburban",
+              "raw": 0.01752616259238284,
+              "weighted": 0.015655440577811205
+            },
+            {
+              "covariate": "zip_code=Urban",
+              "raw": -0.026943663242821346,
+              "weighted": -0.020586932647803157
+            },
+            {
+              "covariate": "channel=Multichannel",
+              "raw": 0.38409842615033085,
+              "weighted": 0.03862227964528518
+            },
+            {
+              "covariate": "channel=Phone",
+              "raw": -0.1270682744182321,
+              "weighted": -0.010093822823523273
+            },
+            {
+              "covariate": "channel=Web",
+              "raw": -0.13444941598745302,
+              "weighted": -0.01620091936916205
+            }
+          ]
+        },
+        "sensitivity": {
+          "e_value": {
+            "impl": "e_value",
+            "estimator": "aipw",
+            "scale": "risk ratio against the estimated control risk",
+            "risk_ratio": 1.3557672672022072,
+            "risk_ratio_ci": [
+              1.2618510153006601,
+              1.449683519103754
+            ],
+            "e_value": 2.0502725700003457,
+            "e_value_ci": 1.8366700907623628
+          },
+          "omitted_variable": {
+            "impl": "omitted_variable",
+            "estimate": 0.050908896058593965,
+            "se": 0.005154430174783766,
+            "dof": 19989,
+            "partial_r2": 0.004856469812601885,
+            "robustness_value": 0.06746073196538034,
+            "robustness_value_significance": 0.054448444593589045,
+            "grid": [
+              {
+                "r2_treatment": 0.01,
+                "adjusted": [
+                  0.04358472299960956,
+                  0.03453154721973226,
+                  0.027747827214960486,
+                  0.01815419838087056,
+                  0.010792748063820232
+                ]
+              },
+              {
+                "r2_treatment": 0.05,
+                "adjusted": [
+                  0.03419031580409341,
+                  0.01352501412224498,
+                  -0.001959896789945334,
+                  -0.023858867814104005,
+                  -0.0406625392899102
+                ]
+              },
+              {
+                "r2_treatment": 0.1,
+                "adjusted": [
+                  0.02661736212231315,
+                  -0.0034086251006729823,
+                  -0.025907679039328925,
+                  -0.05772614625993993,
+                  -0.08214131487443865
+                ]
+              },
+              {
+                "r2_treatment": 0.2,
+                "adjusted": [
+                  0.01447159515417274,
+                  -0.03056738568030646,
+                  -0.06431596658829036,
+                  -0.11204366741920688,
+                  -0.14866642034095495
+                ]
+              },
+              {
+                "r2_treatment": 0.3,
+                "adjusted": [
+                  0.003201270483053069,
+                  -0.055768597773423016,
+                  -0.09995586251861663,
+                  -0.16244609160544,
+                  -0.21039653086874735
+                ]
+              }
+            ],
+            "grid_r2_outcome": [
+              0.01,
+              0.05,
+              0.1,
+              0.2,
+              0.3
+            ],
+            "benchmarks": [
+              {
+                "covariate": "recency",
+                "times": 1.0,
+                "r2_treatment": 0.08185504942574347,
+                "r2_outcome": 0.01652108021763379,
+                "adjusted": 0.022940824173951255
+              },
+              {
+                "covariate": "history",
+                "times": 1.0,
+                "r2_treatment": 0.01839096144772929,
+                "r2_outcome": 0.0028362066281074636,
+                "adjusted": 0.045596651366717526
+              },
+              {
+                "covariate": "channel",
+                "times": 1.0,
+                "r2_treatment": 0.00991404133793763,
+                "r2_outcome": 0.0011116691095764833,
+                "adjusted": 0.04847751585843942
+              }
+            ]
+          }
+        }
+      },
+      "coverage": [
+        {
+          "estimator": "naive",
+          "mean_truth": 0.045,
+          "bias": 0.05413145718195179,
+          "rmse": 0.054378713520715063,
+          "mean_ci_width": 0.0199399099260848,
+          "coverage": 0.0
+        },
+        {
+          "estimator": "regression",
+          "mean_truth": 0.045,
+          "bias": 0.011113348165996628,
+          "rmse": 0.012247111626785512,
+          "mean_ci_width": 0.02061315957913603,
+          "coverage": 0.42
+        },
+        {
+          "estimator": "ipw",
+          "mean_truth": 0.045,
+          "bias": 0.0048748465813307764,
+          "rmse": 0.007248032240095211,
+          "mean_ci_width": 0.021732650224653746,
+          "coverage": 0.88
+        },
+        {
+          "estimator": "aipw",
+          "mean_truth": 0.045,
+          "bias": 0.001885069258559495,
+          "rmse": 0.00581383263666995,
+          "mean_ci_width": 0.021155640004137853,
+          "coverage": 0.94
+        }
+      ]
+    },
+    {
+      "name": "linear",
+      "description": "Every confounder is recorded, but the models are linear and the targeting rule is not.",
+      "example": {
+        "name": "linear",
+        "description": "Every confounder is recorded, but the models are linear and the targeting rule is not.",
+        "seed": 0,
+        "data": {
+          "dataset": "campaign_log(path=data/raw/hillstrom.csv, rows=20000, selection=1.0)",
+          "rows": 20000,
+          "treated": 7893,
+          "control": 12107,
+          "outcome": "visit",
+          "outcome_type": "binary",
+          "covariates": [
+            "recency",
+            "history",
+            "mens",
+            "womens",
+            "newbie",
+            "zip_code",
+            "channel"
+          ],
+          "true_ate": 0.045,
+          "hash": "00bace4e5766"
+        },
+        "ate": [
+          {
+            "estimator": "naive",
+            "estimate": 0.09533543815585575,
+            "se": 0.0051237996459903845,
+            "ci": [
+              0.08529207090239493,
+              0.10537880540931657
+            ],
+            "control_mean": 0.09242586933179152,
+            "bias": 0.050335438155855755,
+            "covers_truth": false
+          },
+          {
+            "estimator": "regression",
+            "estimate": 0.04947338063755599,
+            "se": 0.005268254055193052,
+            "ci": [
+              0.03914779242797052,
+              0.05979896884714146
+            ],
+            "control_mean": 0.10782320892213967,
+            "bias": 0.004473380637555993,
+            "covers_truth": true
+          },
+          {
+            "estimator": "ipw",
+            "estimate": 0.04604228853678058,
+            "se": 0.005528074515111802,
+            "ci": [
+              0.035207461583307724,
+              0.056877115490253434
+            ],
+            "control_mean": 0.10859408917359178,
+            "bias": 0.0010422885367805806,
+            "covers_truth": true
+          },
+          {
+            "estimator": "aipw",
+            "estimate": 0.04942796330379041,
+            "se": 0.005552999761290613,
+            "ci": [
+              0.038544283765501286,
+              0.06031164284207953
+            ],
+            "control_mean": 0.1072510516408622,
+            "bias": 0.0044279633037904095,
+            "covers_truth": true
+          }
+        ],
+        "overlap": {
+          "histogram": [
+            {
+              "from": 0.0,
+              "to": 0.1,
+              "control": 3,
+              "treated": 0
+            },
+            {
+              "from": 0.1,
+              "to": 0.2,
+              "control": 2987,
+              "treated": 749
+            },
+            {
+              "from": 0.2,
+              "to": 0.30000000000000004,
+              "control": 2970,
+              "treated": 869
+            },
+            {
+              "from": 0.30000000000000004,
+              "to": 0.4,
+              "control": 2253,
+              "treated": 948
+            },
+            {
+              "from": 0.4,
+              "to": 0.5,
+              "control": 2013,
+              "treated": 1568
+            },
+            {
+              "from": 0.5,
+              "to": 0.6000000000000001,
+              "control": 1156,
+              "treated": 1483
+            },
+            {
+              "from": 0.6000000000000001,
+              "to": 0.7000000000000001,
+              "control": 394,
+              "treated": 969
+            },
+            {
+              "from": 0.7000000000000001,
+              "to": 0.8,
+              "control": 208,
+              "treated": 819
+            },
+            {
+              "from": 0.8,
+              "to": 0.9,
+              "control": 107,
+              "treated": 411
+            },
+            {
+              "from": 0.9,
+              "to": 1.0,
+              "control": 16,
+              "treated": 77
+            }
+          ],
+          "clip": 0.01,
+          "clipped_share": 0.0,
+          "effective_sample_size": {
+            "control": {
+              "rows": 12107,
+              "effective": 9603.636269181365
+            },
+            "treated": {
+              "rows": 7893,
+              "effective": 5898.034743843027
+            }
+          },
+          "balance": [
+            {
+              "covariate": "recency",
+              "raw": -0.6912242734162803,
+              "weighted": 0.053426347031969974
+            },
+            {
+              "covariate": "history",
+              "raw": 0.5360634944167973,
+              "weighted": -0.06568026646391087
+            },
+            {
+              "covariate": "mens",
+              "raw": 0.07687241209136973,
+              "weighted": -0.004713195700470519
+            },
+            {
+              "covariate": "womens",
+              "raw": 0.07709150669760842,
+              "weighted": -0.003635356478113239
+            },
+            {
+              "covariate": "newbie",
+              "raw": 0.052725018178773626,
+              "weighted": -0.006048934352725203
+            },
+            {
+              "covariate": "zip_code=Rural",
+              "raw": 0.01237979518264146,
+              "weighted": 0.0015002535563226455
+            },
+            {
+              "covariate": "zip_code=Surburban",
+              "raw": 0.01752616259238284,
+              "weighted": -0.0004755412218675821
+            },
+            {
+              "covariate": "zip_code=Urban",
+              "raw": -0.026943663242821346,
+              "weighted": -0.0006189967965499957
+            },
+            {
+              "covariate": "channel=Multichannel",
+              "raw": 0.38409842615033085,
+              "weighted": -0.004314973324693979
+            },
+            {
+              "covariate": "channel=Phone",
+              "raw": -0.1270682744182321,
+              "weighted": 0.0051664570596869665
+            },
+            {
+              "covariate": "channel=Web",
+              "raw": -0.13444941598745302,
+              "weighted": -0.0022262366241048957
+            }
+          ]
+        },
+        "sensitivity": {
+          "e_value": {
+            "impl": "e_value",
+            "estimator": "aipw",
+            "scale": "risk ratio against the estimated control risk",
+            "risk_ratio": 1.4608622717220852,
+            "risk_ratio_ci": [
+              1.3593837372762512,
+              1.5623408061679187
+            ],
+            "e_value": 2.2813842429202524,
+            "e_value_ci": 2.0583403939402367
+          },
+          "omitted_variable": {
+            "impl": "omitted_variable",
+            "estimate": 0.050908896058593965,
+            "se": 0.005154430174783766,
+            "dof": 19989,
+            "partial_r2": 0.004856469812601885,
+            "robustness_value": 0.06746073196538034,
+            "robustness_value_significance": 0.054448444593589045,
+            "grid": [
+              {
+                "r2_treatment": 0.01,
+                "adjusted": [
+                  0.04358472299960956,
+                  0.03453154721973226,
+                  0.027747827214960486,
+                  0.01815419838087056,
+                  0.010792748063820232
+                ]
+              },
+              {
+                "r2_treatment": 0.05,
+                "adjusted": [
+                  0.03419031580409341,
+                  0.01352501412224498,
+                  -0.001959896789945334,
+                  -0.023858867814104005,
+                  -0.0406625392899102
+                ]
+              },
+              {
+                "r2_treatment": 0.1,
+                "adjusted": [
+                  0.02661736212231315,
+                  -0.0034086251006729823,
+                  -0.025907679039328925,
+                  -0.05772614625993993,
+                  -0.08214131487443865
+                ]
+              },
+              {
+                "r2_treatment": 0.2,
+                "adjusted": [
+                  0.01447159515417274,
+                  -0.03056738568030646,
+                  -0.06431596658829036,
+                  -0.11204366741920688,
+                  -0.14866642034095495
+                ]
+              },
+              {
+                "r2_treatment": 0.3,
+                "adjusted": [
+                  0.003201270483053069,
+                  -0.055768597773423016,
+                  -0.09995586251861663,
+                  -0.16244609160544,
+                  -0.21039653086874735
+                ]
+              }
+            ],
+            "grid_r2_outcome": [
+              0.01,
+              0.05,
+              0.1,
+              0.2,
+              0.3
+            ],
+            "benchmarks": [
+              {
+                "covariate": "recency",
+                "times": 1.0,
+                "r2_treatment": 0.08185504942574347,
+                "r2_outcome": 0.01652108021763379,
+                "adjusted": 0.022940824173951255
+              },
+              {
+                "covariate": "history",
+                "times": 1.0,
+                "r2_treatment": 0.01839096144772929,
+                "r2_outcome": 0.0028362066281074636,
+                "adjusted": 0.045596651366717526
+              },
+              {
+                "covariate": "channel",
+                "times": 1.0,
+                "r2_treatment": 0.00991404133793763,
+                "r2_outcome": 0.0011116691095764833,
+                "adjusted": 0.04847751585843942
+              }
+            ]
+          }
+        }
+      },
+      "coverage": [
+        {
+          "estimator": "naive",
+          "mean_truth": 0.045,
+          "bias": 0.05413145718195179,
+          "rmse": 0.054378713520715063,
+          "mean_ci_width": 0.0199399099260848,
+          "coverage": 0.0
+        },
+        {
+          "estimator": "regression",
+          "mean_truth": 0.045,
+          "bias": 0.011113348165996628,
+          "rmse": 0.012247111626785512,
+          "mean_ci_width": 0.02061315957913603,
+          "coverage": 0.42
+        },
+        {
+          "estimator": "ipw",
+          "mean_truth": 0.045,
+          "bias": 0.007557557041891385,
+          "rmse": 0.009482793855784053,
+          "mean_ci_width": 0.022974283415112616,
+          "coverage": 0.73
+        },
+        {
+          "estimator": "aipw",
+          "mean_truth": 0.045,
+          "bias": 0.012088850136276032,
+          "rmse": 0.013237656271254354,
+          "mean_ci_width": 0.02314926659796417,
+          "coverage": 0.45
+        }
+      ]
+    },
+    {
+      "name": "strong",
+      "description": "As recorded, but the best customers are almost always emailed, so few are left to compare.",
+      "example": {
+        "name": "strong",
+        "description": "As recorded, but the best customers are almost always emailed, so few are left to compare.",
+        "seed": 0,
+        "data": {
+          "dataset": "campaign_log(path=data/raw/hillstrom.csv, rows=20000, selection=2.5)",
+          "rows": 20000,
+          "treated": 8001,
+          "control": 11999,
+          "outcome": "visit",
+          "outcome_type": "binary",
+          "covariates": [
+            "recency",
+            "history",
+            "mens",
+            "womens",
+            "newbie",
+            "zip_code",
+            "channel"
+          ],
+          "true_ate": 0.045,
+          "hash": "b3fbb53b695c"
+        },
+        "ate": [
+          {
+            "estimator": "naive",
+            "estimate": 0.1264675755850545,
+            "se": 0.005155510375130589,
+            "ci": [
+              0.11636200078746306,
+              0.13657315038264595
+            ],
+            "control_mean": 0.07975664638719894,
+            "bias": 0.0814675755850545,
+            "covers_truth": false
+          },
+          {
+            "estimator": "regression",
+            "estimate": 0.05635120027993257,
+            "se": 0.006384291477980511,
+            "ci": [
+              0.043838218916284775,
+              0.06886418164358035
+            ],
+            "control_mean": 0.10215633339046681,
+            "bias": 0.011351200279932569,
+            "covers_truth": true
+          },
+          {
+            "estimator": "ipw",
+            "estimate": 0.056051446829924856,
+            "se": 0.00776783210630691,
+            "ci": [
+              0.040826775663609406,
+              0.07127611799624031
+            ],
+            "control_mean": 0.10141362473163884,
+            "bias": 0.011051446829924857,
+            "covers_truth": true
+          },
+          {
+            "estimator": "aipw",
+            "estimate": 0.04267702769037302,
+            "se": 0.006904829004315175,
+            "ci": [
+              0.029143811522507716,
+              0.05621024385823833
+            ],
+            "control_mean": 0.10944633480617576,
+            "bias": -0.0023229723096269764,
+            "covers_truth": true
+          }
+        ],
+        "overlap": {
+          "histogram": [
+            {
+              "from": 0.0,
+              "to": 0.1,
+              "control": 6738,
+              "treated": 438
+            },
+            {
+              "from": 0.1,
+              "to": 0.2,
+              "control": 328,
+              "treated": 39
+            },
+            {
+              "from": 0.2,
+              "to": 0.30000000000000004,
+              "control": 2136,
+              "treated": 631
+            },
+            {
+              "from": 0.30000000000000004,
+              "to": 0.4,
+              "control": 23,
+              "treated": 9
+            },
+            {
+              "from": 0.4,
+              "to": 0.5,
+              "control": 1935,
+              "treated": 1795
+            },
+            {
+              "from": 0.5,
+              "to": 0.6000000000000001,
+              "control": 739,
+              "treated": 792
+            },
+            {
+              "from": 0.6000000000000001,
+              "to": 0.7000000000000001,
+              "control": 2,
+              "treated": 5
+            },
+            {
+              "from": 0.7000000000000001,
+              "to": 0.8,
+              "control": 0,
+              "treated": 1
+            },
+            {
+              "from": 0.8,
+              "to": 0.9,
+              "control": 0,
+              "treated": 0
+            },
+            {
+              "from": 0.9,
+              "to": 1.0,
+              "control": 98,
+              "treated": 4291
+            }
+          ],
+          "clip": 0.01,
+          "clipped_share": 0.0,
+          "effective_sample_size": {
+            "control": {
+              "rows": 11999,
+              "effective": 5195.627511239001
+            },
+            "treated": {
+              "rows": 8001,
+              "effective": 3183.1681899930027
+            }
+          },
+          "balance": [
+            {
+              "covariate": "recency",
+              "raw": -1.2935334051893803,
+              "weighted": -0.2814081149603928
+            },
+            {
+              "covariate": "history",
+              "raw": 0.8452146054783445,
+              "weighted": 0.21788676291696804
+            },
+            {
+              "covariate": "mens",
+              "raw": 0.13375148395814862,
+              "weighted": 0.055440190952927036
+            },
+            {
+              "covariate": "womens",
+              "raw": 0.09961806038045515,
+              "weighted": -0.002383248277145479
+            },
+            {
+              "covariate": "newbie",
+              "raw": 0.10217082280696879,
+              "weighted": 0.01707965088240045
+            },
+            {
+              "covariate": "zip_code=Rural",
+              "raw": 0.008028809665340924,
+              "weighted": 0.0016229639371474816
+            },
+            {
+              "covariate": "zip_code=Surburban",
+              "raw": -0.002533256177028699,
+              "weighted": 0.012534254065359397
+            },
+            {
+              "covariate": "zip_code=Urban",
+              "raw": -0.0033200832638228886,
+              "weighted": -0.01394151233551367
+            },
+            {
+              "covariate": "channel=Multichannel",
+              "raw": 0.5811806358571214,
+              "weighted": 0.1650828486333435
+            },
+            {
+              "covariate": "channel=Phone",
+              "raw": -0.20199661800391758,
+              "weighted": -0.03348568224989514
+            },
+            {
+              "covariate": "channel=Web",
+              "raw": -0.1932307681460886,
+              "weighted": -0.078740338668956
+            }
+          ]
+        },
+        "sensitivity": {
+          "e_value": {
+            "impl": "e_value",
+            "estimator": "aipw",
+            "scale": "risk ratio against the estimated control risk",
+            "risk_ratio": 1.389935649886787,
+            "risk_ratio_ci": [
+              1.2662840338520245,
+              1.5135872659215495
+            ],
+            "e_value": 2.12613226828395,
+            "e_value_ci": 1.846965719921536
+          },
+          "omitted_variable": {
+            "impl": "omitted_variable",
+            "estimate": 0.06025599246637972,
+            "se": 0.006025694458465121,
+            "dof": 19989,
+            "partial_r2": 0.004977692048434085,
+            "robustness_value": 0.06827193200881701,
+            "robustness_value_significance": 0.055271144197388225,
+            "grid": [
+              {
+                "r2_treatment": 0.01,
+                "adjusted": [
+                  0.05169379887410484,
+                  0.04111034555753997,
+                  0.033179958947492025,
+                  0.021964698648700223,
+                  0.013358926744228297
+                ]
+              },
+              {
+                "r2_treatment": 0.05,
+                "adjusted": [
+                  0.04071143507072646,
+                  0.016553033539552772,
+                  -0.0015493247637732785,
+                  -0.027149925387274176,
+                  -0.046793957154157406
+                ]
+              },
+              {
+                "r2_treatment": 0.1,
+                "adjusted": [
+                  0.0318584089384187,
+                  -0.0032429346988694235,
+                  -0.029545051526856977,
+                  -0.06674186186411857,
+                  -0.09528397830263413
+                ]
+              },
+              {
+                "r2_treatment": 0.2,
+                "adjusted": [
+                  0.01765961717443819,
+                  -0.034992398281494,
+                  -0.0744455735234753,
+                  -0.13024078902936773,
+                  -0.17305396368714107
+                ]
+              },
+              {
+                "r2_treatment": 0.3,
+                "adjusted": [
+                  0.004484245578931519,
+                  -0.0644534247978668,
+                  -0.11610975678436308,
+                  -0.1891628420621133,
+                  -0.24521844595085948
+                ]
+              }
+            ],
+            "grid_r2_outcome": [
+              0.01,
+              0.05,
+              0.1,
+              0.2,
+              0.3
+            ],
+            "benchmarks": [
+              {
+                "covariate": "recency",
+                "times": 1.0,
+                "r2_treatment": 0.32436769853437303,
+                "r2_outcome": 0.019139424569769494,
+                "adjusted": -0.021408012723318992
+              },
+              {
+                "covariate": "history",
+                "times": 1.0,
+                "r2_treatment": 0.05329435346494465,
+                "r2_outcome": 0.0024804968536844474,
+                "adjusted": 0.0501888759328723
+              },
+              {
+                "covariate": "channel",
+                "times": 1.0,
+                "r2_treatment": 0.030246362955349774,
+                "r2_outcome": 0.001112045993923734,
+                "adjusted": 0.055238694582400216
+              }
+            ]
+          }
+        }
+      },
+      "coverage": [
+        {
+          "estimator": "naive",
+          "mean_truth": 0.045,
+          "bias": 0.0854412052514989,
+          "rmse": 0.08561569438485878,
+          "mean_ci_width": 0.020168564745835185,
+          "coverage": 0.0
+        },
+        {
+          "estimator": "regression",
+          "mean_truth": 0.045,
+          "bias": 0.019503789448352165,
+          "rmse": 0.020527612929712596,
+          "mean_ci_width": 0.0246382080438335,
+          "coverage": 0.15
+        },
+        {
+          "estimator": "ipw",
+          "mean_truth": 0.045,
+          "bias": 0.02065624767813759,
+          "rmse": 0.021792114186885963,
+          "mean_ci_width": 0.0299470668913163,
+          "coverage": 0.21
+        },
+        {
+          "estimator": "aipw",
+          "mean_truth": 0.045,
+          "bias": 0.007425610836389206,
+          "rmse": 0.010961344244017561,
+          "mean_ci_width": 0.026764099507833067,
+          "coverage": 0.78
+        }
+      ]
+    },
+    {
+      "name": "hidden",
+      "description": "As recorded, but nobody wrote down recency, the main reason for the pick.",
+      "example": {
+        "name": "hidden",
+        "description": "As recorded, but nobody wrote down recency, the main reason for the pick.",
+        "seed": 0,
+        "data": {
+          "dataset": "campaign_log(path=data/raw/hillstrom.csv, rows=20000, selection=1.0)",
+          "rows": 20000,
+          "treated": 7893,
+          "control": 12107,
+          "outcome": "visit",
+          "outcome_type": "binary",
+          "covariates": [
+            "history",
+            "mens",
+            "womens",
+            "newbie",
+            "zip_code",
+            "channel"
+          ],
+          "true_ate": 0.045,
+          "hash": "f0407e60bf58"
+        },
+        "ate": [
+          {
+            "estimator": "naive",
+            "estimate": 0.09533543815585575,
+            "se": 0.0051237996459903845,
+            "ci": [
+              0.08529207090239493,
+              0.10537880540931657
+            ],
+            "control_mean": 0.09242586933179152,
+            "bias": 0.050335438155855755,
+            "covers_truth": false
+          },
+          {
+            "estimator": "regression",
+            "estimate": 0.07409566019146979,
+            "se": 0.005208920693462337,
+            "ci": [
+              0.06388636323395822,
+              0.08430495714898137
+            ],
+            "control_mean": 0.09886388838394772,
+            "bias": 0.029095660191469794,
+            "covers_truth": false
+          },
+          {
+            "estimator": "ipw",
+            "estimate": 0.07292529305135889,
+            "se": 0.005251989719366092,
+            "ci": [
+              0.06263158235422672,
+              0.08321900374849106
+            ],
+            "control_mean": 0.09861080305112113,
+            "bias": 0.027925293051358893,
+            "covers_truth": false
+          },
+          {
+            "estimator": "aipw",
+            "estimate": 0.0711805682484577,
+            "se": 0.005207710267805665,
+            "ci": [
+              0.060973643681639156,
+              0.08138749281527624
+            ],
+            "control_mean": 0.09905959314732274,
+            "bias": 0.0261805682484577,
+            "covers_truth": false
+          }
+        ],
+        "overlap": {
+          "histogram": [
+            {
+              "from": 0.0,
+              "to": 0.1,
+              "control": 0,
+              "treated": 0
+            },
+            {
+              "from": 0.1,
+              "to": 0.2,
+              "control": 0,
+              "treated": 0
+            },
+            {
+              "from": 0.2,
+              "to": 0.30000000000000004,
+              "control": 7852,
+              "treated": 2940
+            },
+            {
+              "from": 0.30000000000000004,
+              "to": 0.4,
+              "control": 634,
+              "treated": 254
+            },
+            {
+              "from": 0.4,
+              "to": 0.5,
+              "control": 1083,
+              "treated": 1123
+            },
+            {
+              "from": 0.5,
+              "to": 0.6000000000000001,
+              "control": 1785,
+              "treated": 2156
+            },
+            {
+              "from": 0.6000000000000001,
+              "to": 0.7000000000000001,
+              "control": 663,
+              "treated": 1152
+            },
+            {
+              "from": 0.7000000000000001,
+              "to": 0.8,
+              "control": 76,
+              "treated": 224
+            },
+            {
+              "from": 0.8,
+              "to": 0.9,
+              "control": 14,
+              "treated": 44
+            },
+            {
+              "from": 0.9,
+              "to": 1.0,
+              "control": 0,
+              "treated": 0
+            }
+          ],
+          "clip": 0.01,
+          "clipped_share": 0.0,
+          "effective_sample_size": {
+            "control": {
+              "rows": 12107,
+              "effective": 11194.73439617886
+            },
+            "treated": {
+              "rows": 7893,
+              "effective": 6989.611581082002
+            }
+          },
+          "balance": [
+            {
+              "covariate": "history",
+              "raw": 0.5360634944167973,
+              "weighted": 0.03090243846195502
+            },
+            {
+              "covariate": "mens",
+              "raw": 0.07687241209136973,
+              "weighted": 0.0004745032579084649
+            },
+            {
+              "covariate": "womens",
+              "raw": 0.07709150669760842,
+              "weighted": 0.007568740388579226
+            },
+            {
+              "covariate": "newbie",
+              "raw": 0.052725018178773626,
+              "weighted": -0.00894350131678832
+            },
+            {
+              "covariate": "zip_code=Rural",
+              "raw": 0.01237979518264146,
+              "weighted": 0.0036324513801360312
+            },
+            {
+              "covariate": "zip_code=Surburban",
+              "raw": 0.01752616259238284,
+              "weighted": 0.010280470587695607
+            },
+            {
+              "covariate": "zip_code=Urban",
+              "raw": -0.026943663242821346,
+              "weighted": -0.013136092705423666
+            },
+            {
+              "covariate": "channel=Multichannel",
+              "raw": 0.38409842615033085,
+              "weighted": 0.023854446601838435
+            },
+            {
+              "covariate": "channel=Phone",
+              "raw": -0.1270682744182321,
+              "weighted": -0.006884274455516263
+            },
+            {
+              "covariate": "channel=Web",
+              "raw": -0.13444941598745302,
+              "weighted": -0.009356665354929664
+            }
+          ]
+        },
+        "sensitivity": {
+          "e_value": {
+            "impl": "e_value",
+            "estimator": "aipw",
+            "scale": "risk ratio against the estimated control risk",
+            "risk_ratio": 1.718563099109412,
+            "risk_ratio_ci": [
+              1.615524874920073,
+              1.821601323298751
+            ],
+            "e_value": 2.8298218567851996,
+            "e_value_ci": 2.612718811206012
+          },
+          "omitted_variable": {
+            "impl": "omitted_variable",
+            "estimate": 0.07464474125505806,
+            "se": 0.004990094214353737,
+            "dof": 19990,
+            "partial_r2": 0.011069649120114355,
+            "robustness_value": 0.10035076380126756,
+            "robustness_value_significance": 0.08780689605983273,
+            "grid": [
+              {
+                "r2_treatment": 0.01,
+                "adjusted": [
+                  0.0675539035549782,
+                  0.05878914614026122,
+                  0.052221543604215784,
+                  0.04293355102546438,
+                  0.035806623655640135
+                ]
+              },
+              {
+                "r2_treatment": 0.05,
+                "adjusted": [
+                  0.058458785761420155,
+                  0.03845184449049754,
+                  0.023460255789047257,
+                  0.002258947725937016,
+                  -0.014009388131343406
+                ]
+              },
+              {
+                "r2_treatment": 0.1,
+                "adjusted": [
+                  0.05112709315458652,
+                  0.022057681431484885,
+                  0.0002754080472355813,
+                  -0.03052937839208829,
+                  -0.05416672238590976
+                ]
+              },
+              {
+                "r2_treatment": 0.2,
+                "adjusted": [
+                  0.03936826910435075,
+                  -0.004235848480301702,
+                  -0.03690925855667565,
+                  -0.08311643821566146,
+                  -0.11857245420639369
+                ]
+              },
+              {
+                "r2_treatment": 0.3,
+                "adjusted": [
+                  0.02845699728888152,
+                  -0.028634193980668438,
+                  -0.07141372966275887,
+                  -0.13191312921639492,
+                  -0.17833595125042218
+                ]
+              }
+            ],
+            "grid_r2_outcome": [
+              0.01,
+              0.05,
+              0.1,
+              0.2,
+              0.3
+            ],
+            "benchmarks": [
+              {
+                "covariate": "history",
+                "times": 1.0,
+                "r2_treatment": 0.036423302568554035,
+                "r2_outcome": 0.005491496953474694,
+                "adjusted": 0.06447974946377237
+              },
+              {
+                "covariate": "channel",
+                "times": 1.0,
+                "r2_treatment": 0.009318354427533064,
+                "r2_outcome": 0.0009115037434817513,
+                "adjusted": 0.07257890010153832
+              },
+              {
+                "covariate": "newbie",
+                "times": 1.0,
+                "r2_treatment": 0.0010606785422781898,
+                "r2_outcome": 0.00243370124652214,
+                "adjusted": 0.07351058964975149
+              }
+            ]
+          }
+        }
+      },
+      "coverage": [
+        {
+          "estimator": "naive",
+          "mean_truth": 0.045,
+          "bias": 0.05413145718195179,
+          "rmse": 0.054378713520715063,
+          "mean_ci_width": 0.0199399099260848,
+          "coverage": 0.0
+        },
+        {
+          "estimator": "regression",
+          "mean_truth": 0.045,
+          "bias": 0.03458081182362113,
+          "rmse": 0.0349930014054118,
+          "mean_ci_width": 0.020358597015693786,
+          "coverage": 0.0
+        },
+        {
+          "estimator": "ipw",
+          "mean_truth": 0.045,
+          "bias": 0.033250990207583084,
+          "rmse": 0.03369689265015071,
+          "mean_ci_width": 0.02052374243274163,
+          "coverage": 0.0
+        },
+        {
+          "estimator": "aipw",
+          "mean_truth": 0.045,
+          "bias": 0.03217063132065091,
+          "rmse": 0.03264613823196605,
+          "mean_ci_width": 0.020340798125682555,
+          "coverage": 0.0
+        }
+      ]
+    }
+  ]
+}

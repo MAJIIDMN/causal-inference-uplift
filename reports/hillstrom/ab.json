@@ -1,0 +1,280 @@
+{
+  "customers": 64000,
+  "arms": [
+    {
+      "arm": "none",
+      "customers": 21306
+    },
+    {
+      "arm": "mens",
+      "customers": 21307
+    },
+    {
+      "arm": "womens",
+      "customers": 21387
+    }
+  ],
+  "srm": {
+    "p_value": 0.9036929575604196,
+    "mismatch": false
+  },
+  "balance": [
+    {
+      "email": "mens",
+      "covariate": "zip_code=Rural",
+      "largest": 0.01365900039927897
+    },
+    {
+      "email": "womens",
+      "covariate": "mens",
+      "largest": 0.008630731202832915
+    }
+  ],
+  "comparisons": [
+    {
+      "outcome": "visit",
+      "rate": true,
+      "email": "mens",
+      "against": "none",
+      "control_mean": 0.10616727682343002,
+      "mean": 0.18275684047496127,
+      "difference": 0.07658956365153125,
+      "ci": [
+        0.06995314760976148,
+        0.083225979693301
+      ],
+      "lift": {
+        "estimate": 0.721404616781399,
+        "ci": [
+          0.6384127564146695,
+          0.8043964771481285
+        ]
+      },
+      "p_value": 1.3644511962742905e-112,
+      "detectable_effect": 0.008361735661449085,
+      "p_holm": 1.2280060766468614e-111
+    },
+    {
+      "outcome": "visit",
+      "rate": true,
+      "email": "womens",
+      "against": "none",
+      "control_mean": 0.10616727682343002,
+      "mean": 0.151400383410483,
+      "difference": 0.045233106587052985,
+      "ci": [
+        0.03889349376208028,
+        0.05157271941202569
+      ],
+      "lift": {
+        "estimate": 0.42605507026691014,
+        "ci": [
+          0.3543978163535001,
+          0.4977123241803202
+        ]
+      },
+      "p_value": 2.4324477023127946e-44,
+      "detectable_effect": 0.00835391272916187,
+      "p_holm": 1.9459581618502357e-43
+    },
+    {
+      "outcome": "visit",
+      "rate": true,
+      "email": "mens",
+      "against": "womens",
+      "control_mean": 0.151400383410483,
+      "mean": 0.18275684047496127,
+      "difference": 0.03135645706447826,
+      "ci": [
+        0.024284703628009885,
+        0.038428210500946636
+      ],
+      "lift": {
+        "estimate": 0.2071094957498445,
+        "ci": [
+          0.15570988619684073,
+          0.25850910530284826
+        ]
+      },
+      "p_value": 3.72474437296819e-18,
+      "detectable_effect": 0.009720223011684412,
+      "p_holm": 2.607321061077733e-17
+    },
+    {
+      "outcome": "conversion",
+      "rate": true,
+      "email": "mens",
+      "against": "none",
+      "control_mean": 0.005726086548390125,
+      "mean": 0.01253109306800582,
+      "difference": 0.006805006519615695,
+      "ci": [
+        0.005000070747732389,
+        0.008609942291499001
+      ],
+      "lift": {
+        "estimate": 1.188421876286328,
+        "ci": [
+          0.7215228389797884,
+          1.6553209135928673
+        ]
+      },
+      "p_value": 1.50181578515438e-13,
+      "detectable_effect": 0.002048117869101244,
+      "p_holm": 9.01089471092628e-13
+    },
+    {
+      "outcome": "conversion",
+      "rate": true,
+      "email": "womens",
+      "against": "none",
+      "control_mean": 0.005726086548390125,
+      "mean": 0.008837144059475383,
+      "difference": 0.003111057511085258,
+      "ci": [
+        0.0014985923661468032,
+        0.004723522656023713
+      ],
+      "lift": {
+        "estimate": 0.5433130436982172,
+        "ci": [
+          0.19322605101555435,
+          0.8934000363808801
+        ]
+      },
+      "p_value": 0.00015602839508556404,
+      "detectable_effect": 0.0020462017253656695,
+      "p_holm": 0.0006241135803422562
+    },
+    {
+      "outcome": "conversion",
+      "rate": true,
+      "email": "mens",
+      "against": "womens",
+      "control_mean": 0.008837144059475383,
+      "mean": 0.01253109306800582,
+      "difference": 0.003693949008530437,
+      "ci": [
+        0.0017434100481795863,
+        0.005644487968881288
+      ],
+      "lift": {
+        "estimate": 0.4180025790764046,
+        "ci": [
+          0.155171950661027,
+          0.6808332074917822
+        ]
+      },
+      "p_value": 0.0002059730655595195,
+      "detectable_effect": 0.0025379893920255813,
+      "p_holm": 0.0006241135803422562
+    },
+    {
+      "outcome": "spend",
+      "rate": false,
+      "email": "mens",
+      "against": "none",
+      "control_mean": 0.6527893551112361,
+      "mean": 1.422616511005773,
+      "difference": 0.7698271558945368,
+      "ci": [
+        0.4851397325684076,
+        1.0545145792206658
+      ],
+      "lift": {
+        "estimate": 1.1792887703620063,
+        "ci": [
+          0.5442940514218105,
+          1.814283489302202
+        ]
+      },
+      "p_value": 1.163814968225482e-07,
+      "detectable_effect": 0.3145420755102081,
+      "p_holm": 5.819074841127411e-07
+    },
+    {
+      "outcome": "spend",
+      "rate": false,
+      "email": "womens",
+      "against": "none",
+      "control_mean": 0.6527893551112361,
+      "mean": 1.0772015710478329,
+      "difference": 0.4244122159365967,
+      "ci": [
+        0.16895678988377877,
+        0.6798676419894147
+      ],
+      "lift": {
+        "estimate": 0.6501518638646862,
+        "ci": [
+          0.14911839069344757,
+          1.1511853370359248
+        ]
+      },
+      "p_value": 0.0011293971023632475,
+      "detectable_effect": 0.31424780151521187,
+      "p_holm": 0.002258794204726495
+    },
+    {
+      "outcome": "spend",
+      "rate": false,
+      "email": "mens",
+      "against": "womens",
+      "control_mean": 1.0772015710478329,
+      "mean": 1.422616511005773,
+      "difference": 0.34541493995794004,
+      "ci": [
+        0.03256144962609531,
+        0.6582684302897848
+      ],
+      "lift": {
+        "estimate": 0.320659521153448,
+        "ci": [
+          -0.012011261340122148,
+          0.6533303036470182
+        ]
+      },
+      "p_value": 0.030468651185299227,
+      "detectable_effect": 0.40991245536275606,
+      "p_holm": 0.030468651185299227
+    }
+  ],
+  "next_test": [
+    {
+      "outcome": "visit",
+      "baseline": 0.10616727682343002,
+      "relative_lift": 0.1,
+      "per_arm": 13791
+    },
+    {
+      "outcome": "visit",
+      "baseline": 0.10616727682343002,
+      "relative_lift": 0.2,
+      "per_arm": 3588
+    },
+    {
+      "outcome": "visit",
+      "baseline": 0.10616727682343002,
+      "relative_lift": 0.5,
+      "per_arm": 638
+    },
+    {
+      "outcome": "conversion",
+      "baseline": 0.005726086548390125,
+      "relative_lift": 0.1,
+      "per_arm": 286118
+    },
+    {
+      "outcome": "conversion",
+      "baseline": 0.005726086548390125,
+      "relative_lift": 0.2,
+      "per_arm": 74911
+    },
+    {
+      "outcome": "conversion",
+      "baseline": 0.005726086548390125,
+      "relative_lift": 0.5,
+      "per_arm": 13606
+    }
+  ]
+}
