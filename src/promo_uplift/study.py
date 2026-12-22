@@ -91,10 +91,10 @@ class Customers:
     def take(self, rows: np.ndarray) -> Customers:
         return Customers(self.frame.iloc[rows].reset_index(drop=True), self.arm[rows], self.study)
 
-    def against_control(self, email: str, outcome: str) -> CausalData:
-        """One email's customers and the control customers, as a two-arm test."""
+    def pair(self, email: str, outcome: str, against: str = "none") -> CausalData:
+        """Two arms as a two-arm test, `email` being the treated one."""
         arm = self.arms.index(email)
-        kept = np.isin(self.arm, (0, arm))
+        kept = np.isin(self.arm, (self.arms.index(against), arm))
         schema = DataSchema(
             treatment="emailed",
             outcome=outcome,

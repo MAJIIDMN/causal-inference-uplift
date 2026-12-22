@@ -3,7 +3,9 @@ unexport PYTHONPATH
 # --no-sync: keep what `make setup` installed.
 RUN := uv run --no-sync
 
-.PHONY: setup hooks test lint format sample data clean
+CONFIG ?= configs/hillstrom.yaml
+
+.PHONY: setup hooks test lint format sample data ab clean
 
 setup:            ## core + dev tools; enough for tests
 	uv sync --frozen
@@ -27,6 +29,9 @@ sample:           ## rebuild the committed synthetic sample
 
 data:             ## download the real experiment (4 MB), checked against its hash
 	$(RUN) promo data
+
+ab:               ## what each email changed; writes to reports/
+	$(RUN) promo ab -c $(CONFIG)
 
 clean:            ## remove run outputs
 	rm -rf runs

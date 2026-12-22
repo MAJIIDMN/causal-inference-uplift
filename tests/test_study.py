@@ -14,7 +14,7 @@ def test_customers_keep_every_arm_and_know_the_control(study):
 def test_one_email_against_no_email_drops_the_other_email(study):
     customers = study.load()
 
-    data = customers.against_control("womens", "visit")
+    data = customers.pair("womens", "visit")
 
     assert len(data) == (customers.arm != 1).sum()
     assert data.t.sum() == (customers.arm == 2).sum()

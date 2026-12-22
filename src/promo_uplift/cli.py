@@ -62,3 +62,24 @@ def sample(
     out.parent.mkdir(parents=True, exist_ok=True)
     make_sample().to_csv(out, index=False)
     typer.echo(f"wrote {out}")
+
+
+def _load(config: Path, override: list[str] | None):
+    from causalkit.config import parse_overrides
+
+    from promo_uplift.study import load_study
+
+    study = load_study(config, parse_overrides(override))
+    return study, study.load()
+
+
+@app.command()
+def ab(config: ConfigOpt, override: OverrideOpt = None) -> None:
+    """Part A: what each email changed, with checks on the test itself."""
+    from promo_uplift.ab import analyse_ab
+    from promo_uplift.report import render_ab, write
+
+    with _clean_errors():
+        study, customers = _load(config, override)
+        result = analyse_ab(customers)
+        typer.echo(write(study.folder, "ab", result, render_ab(study.name, result)))
