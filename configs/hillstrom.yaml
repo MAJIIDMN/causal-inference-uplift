@@ -1,0 +1,26 @@
+# The real experiment. Needs `make data` once.
+name: hillstrom
+data: data/raw/hillstrom.csv
+arm_column: segment
+control: No E-Mail
+emails: {mens: Mens E-Mail, womens: Womens E-Mail}
+outcomes: [visit, conversion, spend]
+# history_segment is left out: it is `history` cut into bands.
+numeric: [recency, history, mens, womens, newbie]
+categorical: [zip_code, channel]
+nuisance:
+  propensity: constant        # assignment was random
+  outcome: {impl: hgb, max_iter: 60, min_samples_leaf: 200}
+uplift:
+  test_size: 0.5
+  learners: [random, t, x, dr]
+  metrics: [qini, qini_normalized, auuc, {impl: uplift_at_k, k: 0.3}]
+  bootstrap: 200
+splits: 20
+targeting:
+  outcome: visit
+  learner: dr
+  share: 0.3
+  # Assumptions, not data: see docs/adr/0004-cost-assumptions.md
+  costs: {cost_per_contact: 0.10, value_per_outcome: 3.00}
+output_dir: reports

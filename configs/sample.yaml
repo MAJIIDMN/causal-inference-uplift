@@ -1,0 +1,9 @@
+# The committed synthetic sample: fast, offline, and not evidence about any campaign.
+extends: hillstrom.yaml
+name: sample
+data: data/sample/hillstrom.csv
+nuisance:
+  outcome: {impl: hgb, max_iter: 30, min_samples_leaf: 100}
+uplift: {bootstrap: 50}
+splits: 3
+output_dir: runs
