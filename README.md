@@ -23,10 +23,10 @@ The statistical methods come from [causalkit](https://github.com/MAJIIDMN/causal
 
 ## Quick start
 
-You need Python 3.11 or newer, [uv](https://docs.astral.sh/uv/), `make` and an SSH key with read access to `MAJIIDMN/causalkit`, which is private for now.
+You need Python 3.11 or newer, [uv](https://docs.astral.sh/uv/) and `make`.
 
 ```bash
-git clone git@github.com:MAJIIDMN/causal-inference-uplift.git
+git clone https://github.com/MAJIIDMN/causal-inference-uplift.git
 cd causal-inference-uplift
 make setup
 make data ab
@@ -197,7 +197,7 @@ make lint test    # ruff and pytest
 make hooks        # pre-commit hooks
 ```
 
-CI runs lint, the tests and `make smoke`. Pull requests from forks are skipped while causalkit is private. Report bugs in [GitHub issues](https://github.com/MAJIIDMN/causal-inference-uplift/issues).
+CI runs lint, the tests and `make smoke`. Report bugs in [GitHub issues](https://github.com/MAJIIDMN/causal-inference-uplift/issues).
 
 ## Roadmap
 
