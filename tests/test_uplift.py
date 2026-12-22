@@ -1,4 +1,5 @@
 import numpy as np
+import pytest
 
 from promo_uplift.uplift import evaluate_uplift, fit_split
 
@@ -32,16 +33,21 @@ def test_every_arm_keeps_its_share_in_the_held_out_half(study):
 def test_learners_find_the_planted_effect_and_a_random_order_does_not(study):
     result = evaluate_uplift(fit_split(study.load(), seed=0))
 
-    # In the sample the women's email works on women's buyers only.
+    # In the sample the women's email works mainly on women's buyers.
     for learner in ("t", "x", "dr"):
         assert metric(result, "womens", learner, "qini") > 0.004
     assert abs(metric(result, "womens", "random", "qini")) < 0.004
 
 
-def test_the_first_qini_curve_point_is_nobody_and_the_last_is_everybody(study):
-    result = evaluate_uplift(fit_split(study.load(), seed=0))
+def test_the_qini_curve_runs_from_nobody_to_the_average_effect_on_everybody(study):
+    split = fit_split(study.load(), seed=0)
+    result = evaluate_uplift(split)
 
     curve = result["emails"][0]["learners"][-1]["curve"]
     assert (curve["share"][0], curve["extra"][0]) == (0, 0)
+    visit, arm = split.outcome, split.held_out.arm
     assert curve["share"][-1] == 1
+    assert curve["extra"][-1] == pytest.approx(
+        visit[arm == 1].mean() - visit[arm == 0].mean(), abs=1e-5
+    )
     assert len(curve["share"]) <= 101

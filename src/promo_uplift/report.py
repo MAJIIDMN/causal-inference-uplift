@@ -28,7 +28,7 @@ def p_text(p: float) -> str:
     return "< 0.001" if p < 0.001 else f"{p:.3f}"
 
 
-def write(folder: Path, part: str, result: dict[str, Any] | list, text: str) -> str:
+def write(folder: Path, part: str, result: dict[str, Any], text: str) -> str:
     """`<part>.md` and `<part>.json` in the study's folder; returns the Markdown."""
     folder.mkdir(parents=True, exist_ok=True)
     (folder / f"{part}.md").write_text(text)
@@ -48,8 +48,7 @@ def render_ab(name: str, ab: dict[str, Any]) -> str:
     )
     rows = []
     for c in ab["comparisons"]:
-        rate = c["outcome"] != "spend"
-        show = (lambda v: percent(v, 2)) if rate else (lambda v: number(v, 2))
+        show = (lambda v: percent(v, 2)) if c["rate"] else (lambda v: number(v, 2))
         rows.append(
             [
                 c["outcome"],
@@ -89,7 +88,7 @@ def render_ab(name: str, ab: dict[str, Any]) -> str:
             f"{balance}; below 0.1 counts as balanced.\n",
             table(header, rows),
             '"Without" is no email, or the second email in an email-vs-email row. Differences in '
-            "rates are percentage points; spend is dollars per customer. P-values are Holm-adjusted over all "
+            "rates are percentage points; other outcomes are averages per customer. P-values are Holm-adjusted over all "
             'rows. "Detectable" is the true difference this test finds 80% of the time.\n',
             "## Size of the next test\n",
             "Customers per arm to find a relative lift 80% of the time at the 5% level:\n",
@@ -129,8 +128,8 @@ def render_uplift(name: str, result: dict[str, Any]) -> str:
         "Qini 0 is a random order. AUUC of a random order is half the average effect. Brackets are "
         "95% bootstrap intervals over the held-out customers.\n",
         "## What each plan earns\n",
-        f"Per {1000:,} customers, against contacting nobody. An email costs "
-        f"${costs['cost_per_contact']:.2f} and an extra visit is worth "
+        f"Per 1,000 customers, against contacting nobody. An email costs "
+        f"${costs['cost_per_contact']:.2f} and one more `{uplift['outcome']}` is worth "
         f"${costs['value_per_outcome']:.2f}; both are assumptions. Predictions come from the "
         f"`{targeting['learner']}` learner.\n",
         _plans(targeting),
@@ -140,6 +139,7 @@ def render_uplift(name: str, result: dict[str, Any]) -> str:
         + ", ".join(f"{k} {v:.1%}" for k, v in targeting["best_email_mix"].items())
         + ".\n",
         "## If an email cost more\n",
+        "Contacting nobody earns $0, so a plan below that should not be sent at all.\n",
         _by_cost(targeting),
     ]
     if result.get("repeats"):
@@ -147,29 +147,29 @@ def render_uplift(name: str, result: dict[str, Any]) -> str:
     return "\n".join(parts)
 
 
-def _money(value: float) -> str:
+def whole_dollars(value: float) -> str:
     # Rounded first, so that -0.4 does not print as -$0.
     whole = round(value)
     return f"-${-whole:,}" if whole < 0 else f"${whole:,}"
 
 
 def money_range(pair: list[float]) -> str:
-    return f"{_money(pair[0])} to {_money(pair[1])}"
+    return f"{whole_dollars(pair[0])} to {whole_dollars(pair[1])}"
 
 
 def _plans(targeting: dict[str, Any]) -> str:
-    header = ["plan", "contacted", "extra visits", "cost", "profit (95% interval)", "ROI"]
+    header = ["plan", "contacted", "extra outcomes", "cost", "profit (95% interval)", "ROI"]
     header += [f"against {targeting['reference']}", "profit from spend"]
     rows = [
         [
             name,
             percent(p["contacted"]),
             number(p["extra_outcomes"], 1),
-            _money(p["cost"]),
-            f"{_money(p['profit'])} ({money_range(p['ci'])})",
+            whole_dollars(p["cost"]),
+            f"{whole_dollars(p['profit'])} ({money_range(p['ci'])})",
             percent(p["roi"], 0),
-            f"{_money(p['versus']['profit'])} ({money_range(p['versus']['ci'])})",
-            f"{_money(spend['profit'])} ({money_range(spend['ci'])})",
+            f"{whole_dollars(p['versus']['profit'])} ({money_range(p['versus']['ci'])})",
+            f"{whole_dollars(spend['profit'])} ({money_range(spend['ci'])})",
         ]
         for (name, p), spend in zip(
             targeting["plans"].items(), targeting["from_spend"].values(), strict=True
@@ -184,14 +184,17 @@ def _by_cost(targeting: dict[str, Any]) -> str:
     rows = [
         [
             f"${row['cost']:.2f}",
-            _money(row[reference]["profit"]),
-            _money(row[best]["profit"]),
+            whole_dollars(row[reference]["profit"]),
+            whole_dollars(row[best]["profit"]),
+            money_range(row[best]["ci"]),
             percent(row[best]["contacted"]),
-            f"{_money(row[best]['versus']['profit'])} ({money_range(row[best]['versus']['ci'])})",
+            f"{whole_dollars(row[best]['versus']['profit'])} ({money_range(row[best]['versus']['ci'])})",
         ]
         for row in targeting["by_cost"]
     ]
-    return table(["cost per email", reference, best, "contacted", "difference"], rows)
+    return table(
+        ["cost per email", reference, best, "95% interval", "contacted", "difference"], rows
+    )
 
 
 def _repeats(repeats: dict[str, Any], reference: str) -> str:
@@ -200,7 +203,7 @@ def _repeats(repeats: dict[str, Any], reference: str) -> str:
         return [show(row["mean"]), spread, percent(row["above_zero"], 0)]
 
     qini = [[r["email"], r["learner"], *cells(r, number)] for r in repeats["qini"]]
-    profit = [[r["plan"], *cells(r, _money)] for r in repeats["profit_versus_reference"]]
+    profit = [[r["plan"], *cells(r, whole_dollars)] for r in repeats["profit_versus_reference"]]
     best = ", ".join(f"{e} {n}" for e, n in repeats["best_email"].items())
     return "\n".join(
         [

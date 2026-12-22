@@ -36,11 +36,13 @@ def analyse_ab(customers: Customers) -> dict[str, Any]:
 
     comparisons = []
     for outcome in study.outcomes:
+        rate = bool(customers.frame[outcome].isin((0, 1)).all())
         for email, against in versus:
             r = test.analyse(customers.pair(email, outcome, against))
             comparisons.append(
                 {
                     "outcome": outcome,
+                    "rate": rate,
                     "email": email,
                     "against": against,
                     "control_mean": r["control"]["mean"],

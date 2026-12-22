@@ -8,7 +8,7 @@ from typing import Any
 
 import numpy as np
 from causalkit.core.registry import CATE, METRICS
-from causalkit.metrics import Curve, Ranking, bootstrap_intervals
+from causalkit.metrics import Ranking, bootstrap_intervals
 from causalkit.nuisance import Nuisances
 from sklearn.model_selection import train_test_split
 
@@ -97,7 +97,7 @@ def evaluate_uplift(split: Split) -> dict[str, Any]:
                         name: {"value": metric(ranking), "ci": intervals[name]}
                         for name, metric in metrics.items()
                     },
-                    "curve": _thin(ranking.qini_curve),
+                    "curve": _curve(ranking),
                 }
             )
         emails.append({"email": email, "customers": len(ranking.y), "learners": learners})
@@ -109,10 +109,12 @@ def evaluate_uplift(split: Split) -> dict[str, Any]:
     }
 
 
-def _thin(curve: Curve, points: int = 101) -> dict[str, list[float]]:
-    """At most `points` points: enough for a plot, small enough to commit."""
-    share = np.linspace(0, 1, points)
-    return {
-        "share": share.round(4).tolist(),
-        "extra": np.interp(share, curve.fraction, curve.value).round(6).tolist(),
-    }
+def _curve(ranking: Ranking, points: int = 101) -> dict[str, list[float]]:
+    """Qini curve as extra outcomes per customer when the top share is emailed.
+
+    causalkit divides by the customers of both arms; dividing by the emailed ones makes the end
+    point the average effect. Interpolated to `points`: enough for a plot, small enough to commit.
+    """
+    curve, share = ranking.qini_curve, np.linspace(0, 1, points)
+    extra = np.interp(share, curve.fraction, curve.value) / ranking.t.mean()
+    return {"share": share.round(4).tolist(), "extra": extra.round(6).tolist()}

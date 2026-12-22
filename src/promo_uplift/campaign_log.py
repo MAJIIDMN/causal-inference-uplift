@@ -37,7 +37,7 @@ def targeting_score(x: pd.DataFrame) -> pd.Series:
 
 
 def visit_rate(x: pd.DataFrame) -> pd.Series:
-    """Chance of a visit without an email, between about 5% and 30%."""
+    """Chance of a visit without an email, between about 3% and 35%."""
     return expit(
         -2.3
         + 0.8 * (x.recency <= 4)
