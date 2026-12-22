@@ -26,6 +26,8 @@ class Targeting(_Strict):
     costs: CostModel
     outcome: str = "visit"
     learner: str = Field("dr", description="Label from `uplift.learners`; fixed before the run.")
+    spend: str = Field("spend", description="Outcome in money, to check `value_per_outcome`.")
+    margin: float = Field(0.3, gt=0, le=1, description="Share of spend that is profit.")
     share: float = Field(0.3, gt=0, lt=1, description="Contacted share of the budget plans.")
     cost_grid: list[float] = Field([0.0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.4, 0.5])
 
@@ -51,8 +53,9 @@ class Study(_Strict):
         both = {*self.outcomes, self.arm_column} & {*self.numeric, *self.categorical}
         if both:
             raise ValueError(f"measured after the email, so not usable as covariates: {both}")
-        if self.targeting.outcome not in self.outcomes:
-            raise ValueError(f"targeting.outcome must be one of {self.outcomes}")
+        for role in ("outcome", "spend"):
+            if getattr(self.targeting, role) not in self.outcomes:
+                raise ValueError(f"targeting.{role} must be one of {self.outcomes}")
         learners = [s.label for s in self.uplift.learners]
         if self.targeting.learner not in learners:
             raise ValueError(f"targeting.learner must be one of {learners}")

@@ -96,3 +96,119 @@ def render_ab(name: str, ab: dict[str, Any]) -> str:
             table(["outcome", "rate without email", "lift to find", "per arm"], plan),
         ]
     )
+
+
+def render_uplift(name: str, result: dict[str, Any]) -> str:
+    uplift, targeting = result["uplift"], result["targeting"]
+    costs = targeting["costs"]
+    parts = [
+        f"# Uplift and targeting: {name}\n",
+        f"Fitted on {uplift['train']:,} customers, judged on {uplift['held_out']:,} others. "
+        f"Outcome: `{uplift['outcome']}`.\n",
+        "## Can the models rank customers?\n",
+    ]
+    labels = list(uplift["emails"][0]["learners"][0]["metrics"])
+    for email in uplift["emails"]:
+        parts += [
+            f"### {email['email']} email ({email['customers']:,} held-out customers)\n",
+            table(
+                ["learner", *labels],
+                [
+                    [
+                        r["learner"],
+                        *[
+                            f"{number(m['value'])} ({between(m['ci'])})"
+                            for m in r["metrics"].values()
+                        ],
+                    ]
+                    for r in email["learners"]
+                ],
+            ),
+        ]
+    parts += [
+        "Qini 0 is a random order. AUUC of a random order is half the average effect. Brackets are "
+        "95% bootstrap intervals over the held-out customers.\n",
+        "## What each plan earns\n",
+        f"Per {1000:,} customers, against contacting nobody. An email costs "
+        f"${costs['cost_per_contact']:.2f} and an extra visit is worth "
+        f"${costs['value_per_outcome']:.2f}; both are assumptions. Predictions come from the "
+        f"`{targeting['learner']}` learner.\n",
+        _plans(targeting),
+        f'"Profit from spend" prices the same plans with the dollars customers spent, at a '
+        f"{targeting['margin']:.0%} margin, instead of a value per visit.\n",
+        "Best email per customer: "
+        + ", ".join(f"{k} {v:.1%}" for k, v in targeting["best_email_mix"].items())
+        + ".\n",
+        "## If an email cost more\n",
+        _by_cost(targeting),
+    ]
+    if result.get("repeats"):
+        parts.append(_repeats(result["repeats"], targeting["reference"]))
+    return "\n".join(parts)
+
+
+def _money(value: float) -> str:
+    # Rounded first, so that -0.4 does not print as -$0.
+    whole = round(value)
+    return f"-${-whole:,}" if whole < 0 else f"${whole:,}"
+
+
+def money_range(pair: list[float]) -> str:
+    return f"{_money(pair[0])} to {_money(pair[1])}"
+
+
+def _plans(targeting: dict[str, Any]) -> str:
+    header = ["plan", "contacted", "extra visits", "cost", "profit (95% interval)", "ROI"]
+    header += [f"against {targeting['reference']}", "profit from spend"]
+    rows = [
+        [
+            name,
+            percent(p["contacted"]),
+            number(p["extra_outcomes"], 1),
+            _money(p["cost"]),
+            f"{_money(p['profit'])} ({money_range(p['ci'])})",
+            percent(p["roi"], 0),
+            f"{_money(p['versus']['profit'])} ({money_range(p['versus']['ci'])})",
+            f"{_money(spend['profit'])} ({money_range(spend['ci'])})",
+        ]
+        for (name, p), spend in zip(
+            targeting["plans"].items(), targeting["from_spend"].values(), strict=True
+        )
+        if name != "nobody"
+    ]
+    return table(header, rows)
+
+
+def _by_cost(targeting: dict[str, Any]) -> str:
+    reference, best = targeting["reference"], "best email per customer"
+    rows = [
+        [
+            f"${row['cost']:.2f}",
+            _money(row[reference]["profit"]),
+            _money(row[best]["profit"]),
+            percent(row[best]["contacted"]),
+            f"{_money(row[best]['versus']['profit'])} ({money_range(row[best]['versus']['ci'])})",
+        ]
+        for row in targeting["by_cost"]
+    ]
+    return table(["cost per email", reference, best, "contacted", "difference"], rows)
+
+
+def _repeats(repeats: dict[str, Any], reference: str) -> str:
+    def cells(row: dict[str, Any], show) -> list[str]:
+        spread = f"{show(row['low'])} to {show(row['high'])}"
+        return [show(row["mean"]), spread, percent(row["above_zero"], 0)]
+
+    qini = [[r["email"], r["learner"], *cells(r, number)] for r in repeats["qini"]]
+    profit = [[r["plan"], *cells(r, _money)] for r in repeats["profit_versus_reference"]]
+    best = ", ".join(f"{e} {n}" for e, n in repeats["best_email"].items())
+    return "\n".join(
+        [
+            f"## The same analysis on {repeats['splits']} other random halves\n",
+            f"Best single email in the training half: {best}. The halves share customers, so the "
+            "range below is not a confidence interval.\n",
+            table(["email", "learner", "mean Qini", "range", "above 0"], qini),
+            f"Profit per 1,000 customers against {reference}:\n",
+            table(["plan", "mean", "range", "above 0"], profit),
+        ]
+    )

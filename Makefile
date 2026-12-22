@@ -5,7 +5,7 @@ RUN := uv run --no-sync
 
 CONFIG ?= configs/hillstrom.yaml
 
-.PHONY: setup hooks test lint format sample data ab clean
+.PHONY: setup hooks test lint format sample data ab uplift clean
 
 setup:            ## core + dev tools; enough for tests
 	uv sync --frozen
@@ -32,6 +32,9 @@ data:             ## download the real experiment (4 MB), checked against its ha
 
 ab:               ## what each email changed; writes to reports/
 	$(RUN) promo ab -c $(CONFIG)
+
+uplift:           ## who responds, and what each targeting plan earns (2 to 4 minutes)
+	$(RUN) promo uplift -c $(CONFIG)
 
 clean:            ## remove run outputs
 	rm -rf runs

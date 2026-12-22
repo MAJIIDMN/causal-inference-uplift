@@ -83,3 +83,19 @@ def ab(config: ConfigOpt, override: OverrideOpt = None) -> None:
         study, customers = _load(config, override)
         result = analyse_ab(customers)
         typer.echo(write(study.folder, "ab", result, render_ab(study.name, result)))
+
+
+@app.command()
+def uplift(config: ConfigOpt, override: OverrideOpt = None) -> None:
+    """Part A: whom each email moves, and which plan earns most."""
+    from promo_uplift.report import render_uplift, write
+    from promo_uplift.targeting import evaluate_targeting, repeat_splits
+    from promo_uplift.uplift import evaluate_uplift, fit_split
+
+    with _clean_errors():
+        study, customers = _load(config, override)
+        split = fit_split(customers, study.seed)
+        result = {"uplift": evaluate_uplift(split), "targeting": evaluate_targeting(split)}
+        if study.splits:
+            result["repeats"] = repeat_splits(customers, study.splits)
+        typer.echo(write(study.folder, "uplift", result, render_uplift(study.name, result)))

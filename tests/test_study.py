@@ -36,7 +36,7 @@ def test_an_arm_that_is_not_in_the_study_is_refused(study):
 def test_an_outcome_cannot_be_a_covariate(tmp_path):
     config = tmp_path / "study.yaml"
     config.write_text(
-        "name: x\ndata: x.csv\ncontrol: none\nemails: {a: A}\noutcomes: [visit]\n"
+        "name: x\ndata: x.csv\ncontrol: none\nemails: {a: A}\noutcomes: [visit, spend]\n"
         "numeric: [visit]\ntargeting: {costs: {cost_per_contact: 1, value_per_outcome: 1}}\n"
     )
 
