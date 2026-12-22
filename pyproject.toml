@@ -1,7 +1,7 @@
 [project]
 name = "causal-inference-uplift"
 version = "0.1.0"
-description = "Did the email campaign work, and who should get the next one? A/B analysis, uplift targeting and observational estimates checked against a known truth."
+description = "Did an email campaign work, and who should get the next one? A real experiment, plus checks against a known truth."
 readme = "README.md"
 license = "MIT"
 requires-python = ">=3.11"
