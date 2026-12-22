@@ -10,14 +10,14 @@ Did an email campaign work, and who should get the next one? A real experiment, 
 
 ![Two charts of extra visits per 1,000 customers against the share of customers emailed. For the men's email the model's order follows the random line. For the women's email it is clearly above it.](docs/images/qini.png)
 
-A retailer sent 64,000 customers a men's email, a women's email or nothing, at random. Both emails worked, and the men's email worked better. A model can find the customers who respond to the women's email, but not those who respond to the men's, because that one works about equally well on everybody. **So the most profitable plan is also the simplest: send the men's email to all.** Choosing the best email for each customer did not beat it.
+A retailer sent 64,000 customers a men's email, a women's email or nothing, at random. Both emails worked, and the men's email worked better. A model can find the customers who respond to the women's email, but not those who respond to the men's, because that one works about equally well on everybody. **No plan earned more than the simplest one: send the men's email to all.** Choosing the best email for each customer did not beat it.
 
 ## Why
 
 Two mistakes are common when a team judges a campaign:
 
 - **Targeting the customers most likely to buy.** Many of them would have bought anyway. An uplift model ranks customers by how much the email changes what they do.
-- **Comparing customers who got the email with those who did not.** If marketing chose the recipients, this measures the choice as well as the email. Part B below shows by how much.
+- **Comparing customers who got the email with those who did not.** If marketing chose the recipients, this measures the choice as well as the email. The [simulated campaign](#what-if-nobody-had-randomised) below shows by how much.
 
 The statistical methods come from [causalkit](https://github.com/MAJIIDMN/causalkit) v0.1.0. This repository adds the study: the three-arm analysis, the pricing of plans that mix emails, and a simulated campaign with a known effect.
 
@@ -53,7 +53,7 @@ From `make ab`. The three groups are the size they should be (p = 0.90) and look
 | Spend per customer | men's | $0.65 | $1.42 | $0.77 ($0.49 to $1.05) | 118% | < 0.001 |
 | Spend per customer | women's | $0.65 | $1.08 | $0.42 ($0.17 to $0.68) | 65% | 0.002 |
 
-P-values are adjusted for all nine comparisons in the report. The difference in spend is dollars per customer.
+P-values are adjusted for all nine comparisons in the report.
 
 ### Can a model tell who responds?
 
@@ -87,6 +87,8 @@ Also from `make uplift`, per 1,000 customers. An email costs $0.10 and an extra 
 | Women's email to the model's top 30% | 30% | 21 | $30 | $32 ($17 to $47) | 105% | -$97 (-$126 to -$68) |
 | Women's email where it pays | 53% | 34 | $53 | $48 ($29 to $68) | 92% | -$80 (-$109 to -$51) |
 | Best email per customer | 95% | 72 | $95 | $122 ($95 to $149) | 128% | -$7 (-$24 to $10) |
+
+"Where it pays" contacts the customers whose predicted effect is worth more than the email costs. "Best email per customer" picks the more valuable of the two emails, or none.
 
 With a budget for 30% of customers, the model helps with the women's email ($32 against $11) and not with the men's.
 
@@ -184,7 +186,7 @@ Kevin Hillstrom's email experiment from 2008: customers who had bought in the la
 - **The costs are assumed.** The experiment has none. When plans are priced with dollars spent instead of visits, the intervals are too wide to rank them.
 - **Two weeks, one campaign, 2008.** Nothing here measures unsubscribes, fatigue or today's customers.
 - **The models were trained on visits.** Too few customers bought to learn who buys because of an email.
-- **Part B's formulas are invented.** They show how a method fails, not how large the bias is in a real campaign.
+- **The simulated campaign's formulas are invented.** They show how a method fails, not how large the bias is in a real campaign.
 - **Intervals treat the fitted models as fixed.** The 20 repeated splits show the rest of the variation, but they share customers.
 - **No causal forest yet.** [The common implementation](docs/adr/0002-no-causal-forest.md) brings 13 packages and an older scikit-learn.
 

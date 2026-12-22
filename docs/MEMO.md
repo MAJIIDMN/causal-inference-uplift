@@ -2,6 +2,8 @@
 
 **To:** head of marketing. **Subject:** results of the two-email test, and what to do next.
 
+*Written as if for the retailer. The experiment is [public data from 2008](../data/README.md).*
+
 ## Decision
 
 **Send the men's email to every customer who bought in the last year.** Do not pay for a targeting system for this campaign. It would not have earned more.
