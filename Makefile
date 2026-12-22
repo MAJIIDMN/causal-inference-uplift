@@ -4,8 +4,10 @@ unexport PYTHONPATH
 RUN := uv run --no-sync
 
 CONFIG ?= configs/hillstrom.yaml
+SEEDS ?= 100
+SCENARIOS := $(addprefix configs/observational/,recorded.yaml linear.yaml strong.yaml hidden.yaml)
 
-.PHONY: setup hooks test lint format sample data ab uplift clean
+.PHONY: setup hooks test lint format sample data ab uplift observational smoke clean
 
 setup:            ## core + dev tools; enough for tests
 	uv sync --frozen
@@ -35,6 +37,15 @@ ab:               ## what each email changed; writes to reports/
 
 uplift:           ## who responds, and what each targeting plan earns (2 to 4 minutes)
 	$(RUN) promo uplift -c $(CONFIG)
+
+observational:    ## estimators against a known truth, SEEDS campaigns per scenario (about 10 minutes)
+	$(RUN) promo observational $(SCENARIOS) --seeds $(SEEDS)
+
+smoke:            ## all three parts on the committed sample, offline; writes to runs/
+	$(RUN) promo ab -c configs/sample.yaml
+	$(RUN) promo uplift -c configs/sample.yaml
+	$(RUN) promo observational $(SCENARIOS) --seeds 3 --out runs/sample \
+		-o dataset.path=data/sample/hillstrom.csv -o dataset.rows=5000
 
 clean:            ## remove run outputs
 	rm -rf runs
