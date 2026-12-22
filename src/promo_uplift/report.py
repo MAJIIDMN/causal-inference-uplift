@@ -212,3 +212,67 @@ def _repeats(repeats: dict[str, Any], reference: str) -> str:
             table(["plan", "mean", "range", "above 0"], profit),
         ]
     )
+
+
+def render_observational(result: dict[str, Any]) -> str:
+    scenarios = result["scenarios"]
+    first = scenarios[0]["coverage"]
+    truth = scenarios[0]["example"]["data"]["true_ate"]
+    rows = [
+        [
+            s["name"],
+            *[f"{number(r['bias'])} ({percent(r['coverage'], 0)})" for r in s["coverage"]],
+        ]
+        for s in scenarios
+    ]
+    parts = [
+        "# If the campaign had not been randomised\n",
+        f"Simulated campaigns on real customers, {result['seeds']} per scenario. The email truly "
+        f"raises the visit rate by {percent(truth, 1)} on average.\n",
+        "Bias of each estimator, and in brackets how often its 95% interval held the truth:\n",
+        table(["scenario", *[r["estimator"] for r in first]], rows),
+        *[f"- **{s['name']}**: {s['description']}" for s in scenarios],
+        "",
+    ]
+    for s in scenarios:
+        parts.append(_scenario(s))
+    return "\n".join(parts)
+
+
+def _scenario(scenario: dict[str, Any]) -> str:
+    example = scenario["example"]
+    overlap, sensitivity = example["overlap"], example["sensitivity"]
+    e_value, omitted = sensitivity["e_value"], sensitivity["omitted_variable"]
+    sizes = "; ".join(
+        f"{arm} {v['rows']:,} customers worth {v['effective']:,.0f}"
+        for arm, v in overlap["effective_sample_size"].items()
+    )
+    estimates = [
+        [r["estimator"], percent(r["estimate"], 2), _percents(r["ci"]), r["covers_truth"]]
+        for r in example["ate"]
+    ]
+    benchmarks = [
+        [f"{b['times']:g}x {b['covariate']}", percent(b["adjusted"], 2)]
+        for b in omitted["benchmarks"]
+    ]
+    ratio = (
+        f"E-value of `{e_value['estimator']}` {e_value['e_value']:.2f} "
+        f"({e_value['e_value_ci']:.2f} for the interval)"
+        if e_value["e_value"]
+        else "E-value n/a"
+    )
+    return "\n".join(
+        [
+            f"## {scenario['name']}: one campaign in detail\n",
+            table(["estimator", "effect", "95% interval", "holds the truth"], estimates),
+            f"Overlap: after weighting, {sizes}. {overlap['clipped_share']:.1%} of propensities "
+            "were clipped.\n",
+            f"Sensitivity: {ratio}. Robustness value {omitted['robustness_value']:.1%}. Estimate "
+            "of the linear regression after a hidden confounder as strong as:\n",
+            table(["confounder", "effect left"], benchmarks),
+        ]
+    )
+
+
+def _percents(pair: list[float]) -> str:
+    return f"{percent(pair[0], 2)} to {percent(pair[1], 2)}"

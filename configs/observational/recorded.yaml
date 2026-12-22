@@ -1,0 +1,17 @@
+# Marketing picked who got the email, and every reason for the pick is in the data.
+name: recorded
+description: Every confounder is recorded, and the models are flexible enough to find the rule.
+plugins: [promo_uplift.campaign_log]
+dataset: {impl: campaign_log, path: data/raw/hillstrom.csv, rows: 20000, selection: 1.0}
+schema:
+  treatment: emailed
+  outcome: visit
+  numeric: [recency, history, mens, womens, newbie]
+  categorical: [zip_code, channel]
+  true_effect: true_effect
+nuisance:
+  propensity: {impl: hgb, max_iter: 60, min_samples_leaf: 100}
+  outcome: {impl: hgb, max_iter: 60, min_samples_leaf: 200}
+ate: [naive, regression, ipw, aipw]
+# 1x only: a confounder three times as strong as recency would explain nearly all of the targeting.
+sensitivity: [e_value, {impl: omitted_variable, times: [1]}]

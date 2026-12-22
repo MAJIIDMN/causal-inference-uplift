@@ -1,0 +1,4 @@
+extends: recorded.yaml
+name: strong
+description: As recorded, but the best customers are almost always emailed, so few are left to compare.
+dataset: {impl: campaign_log, selection: 2.5}

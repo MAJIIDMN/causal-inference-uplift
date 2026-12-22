@@ -1,0 +1,4 @@
+extends: recorded.yaml
+name: linear
+description: Every confounder is recorded, but the models are linear and the targeting rule is not.
+nuisance: {propensity: logistic, outcome: linear}

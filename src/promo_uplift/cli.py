@@ -99,3 +99,21 @@ def uplift(config: ConfigOpt, override: OverrideOpt = None) -> None:
         if study.splits:
             result["repeats"] = repeat_splits(customers, study.splits)
         typer.echo(write(study.folder, "uplift", result, render_uplift(study.name, result)))
+
+
+@app.command()
+def observational(
+    configs: Annotated[list[Path], typer.Argument(help="Scenario configs.")],
+    seeds: Annotated[int, typer.Option(min=2, help="Simulated campaigns per scenario.")] = 100,
+    out: Annotated[Path, typer.Option(help="Results folder.")] = Path("reports/hillstrom"),
+    override: OverrideOpt = None,
+) -> None:
+    """Part B: estimators on a campaign that was not randomised, against the known truth."""
+    from causalkit.config import parse_overrides
+
+    from promo_uplift.observational import run_scenarios
+    from promo_uplift.report import render_observational, write
+
+    with _clean_errors():
+        result = run_scenarios(configs, seeds, parse_overrides(override))
+        typer.echo(write(out, "observational", result, render_observational(result)))

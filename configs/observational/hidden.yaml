@@ -1,0 +1,5 @@
+extends: recorded.yaml
+name: hidden
+description: As recorded, but nobody wrote down recency, the main reason for the pick.
+schema:
+  numeric: [history, mens, womens, newbie]
